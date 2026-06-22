@@ -18,10 +18,10 @@ jobs:
     name: lint-shell
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Install shellcheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
@@ -33,7 +33,7 @@ jobs:
     name: lint-go
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
         uses: actions/setup-go@v6
@@ -47,7 +47,7 @@ jobs:
             agents/go.sum
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Lint Go (vet, staticcheck, golangci-lint, fmt)
         run: |
@@ -60,7 +60,7 @@ jobs:
     name: lint-python
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -68,7 +68,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Create venv and lint Python
         run: |
@@ -79,7 +79,7 @@ jobs:
     name: lint-docs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -92,7 +92,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Install markdownlint-cli2
         run: npm install -g markdownlint-cli2
@@ -110,7 +110,7 @@ jobs:
     name: lint-e2e-checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -118,7 +118,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: E2E tag and requirements trace checks
         run: |
@@ -129,7 +129,7 @@ jobs:
     name: lint-gherkin
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -137,7 +137,7 @@ jobs:
           node-version: "20"
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Lint Gherkin
         run: just lint-gherkin
@@ -146,7 +146,7 @@ jobs:
     name: lint-containerfiles
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Run hadolint (Dockerfile and Containerfile)
         run: |
@@ -159,7 +159,7 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
         uses: actions/setup-go@v6
@@ -173,7 +173,7 @@ jobs:
             agents/go.sum
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Build dev binaries
         run: just build-dev
@@ -182,7 +182,7 @@ jobs:
     name: vulncheck-go
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
         uses: actions/setup-go@v6
@@ -196,7 +196,7 @@ jobs:
             agents/go.sum
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Go vulnerability check
         run: |
@@ -207,7 +207,7 @@ jobs:
     name: test-go-cover
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
         uses: actions/setup-go@v6
@@ -221,7 +221,7 @@ jobs:
             agents/go.sum
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Go tests with coverage
         run: |
@@ -232,7 +232,7 @@ jobs:
     name: test-bdd
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
         uses: actions/setup-go@v6
@@ -246,7 +246,7 @@ jobs:
             agents/go.sum
 
       - name: Install just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: BDD (Godog) tests
         run: just test-bdd
